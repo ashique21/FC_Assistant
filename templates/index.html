@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC Assistant</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.4.1/socket.io.js"></script>
+</head>
+<body>
+    <h2>FC Assistant Chat</h2>
+    <div id="chat"></div>
+    <input type="text" id="userInput" placeholder="Ask something...">
+    <button onclick="sendMessage()">Send</button>
+
+    <script>
+        var socket = io();
+        function sendMessage() {
+            let input = document.getElementById("userInput").value;
+            document.getElementById("chat").innerHTML += "<p><b>You:</b> " + input + "</p>";
+            fetch('/ask', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({"prompt": input})
+            }).then(response => response.json()).then(data => {
+                document.getElementById("chat").innerHTML += "<p><b>FC Assistant:</b> " + data.response + "</p>";
+            });
+        }
+
+        socket.on('new_message', function(data) {
+            document.getElementById("chat").innerHTML += "<p><b>FC Assistant:</b> " + data.content + "</p>";
+        });
+    </script>
+</body>
+</html>

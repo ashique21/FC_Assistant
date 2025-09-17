@@ -1,0 +1,5 @@
+# config.py
+OPENAI_API_KEY = " "
+PICOVOICE_ACCESS_KEY = "yQq72/6e9fbZuzfu7BnSLW31UlH5RsIIYpyMkrh/ZW7qcmIsMcY5+g=="
+OPENWEATHER_API_KEY = "eb5ba07ce0a016abd5858e1611dc21ae"
+
